@@ -6,14 +6,14 @@
 #define LUp 20
 #define LDp 21
 
-int on(int pin)
+void on(int pin)
 {
     if (pin < 8)
         digitalWrite(pin, LOW);
     else
         digitalWrite(pin, HIGH);
 }
-int off(int pin)
+void off(int pin)
 {
     if (!(pin < 8))
         digitalWrite(pin, LOW);
@@ -60,8 +60,6 @@ void update_display()
 {
     for (int k = 0; k < 2; k++)
     {
-        /* code */
-
         for (int i = 0; i < 8; i++)
         {
             on(i);
@@ -106,6 +104,13 @@ void stick_change(bool r, bool up)
             display[i][st] = 0;
     }
 
+    // A paddle can move while the ball still occupies its column.
+    if (ball_pos.x == st)
+    {
+        last_value = display[ball_pos.y][st];
+        display[ball_pos.y][st] = 1;
+    }
+
     if (r)
     {
         r_stick_y = st_pos;
@@ -130,7 +135,7 @@ void reset()
     for (int i = 0; i < 8; i++)
         for (int j = 0; j < 8; j++)
             display[i][j] = 0;
-        
+
     update_display();
     delay(100);
     ld();
