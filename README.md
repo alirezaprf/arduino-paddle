@@ -61,6 +61,8 @@ arduino-cli core install arduino:avr
 arduino-cli compile --fqbn arduino:avr:mega pong
 ```
 
+With Arduino AVR Boards 1.8.8, the Mega 2560 build uses **3,076 bytes of program storage** out of 253,952. Global variables use **159 bytes of SRAM** out of 8,192. The SRAM figure excludes stack usage at runtime.
+
 | Signal | Digital pins | Active level |
 | --- | --- | --- |
 | Matrix scan line | D0–D7 | LOW |
